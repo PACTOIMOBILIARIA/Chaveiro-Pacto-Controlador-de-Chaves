@@ -1,0 +1,16 @@
+# Arquivos gerados localmente
+dist/
+.vercel/
+
+# Configuracao local e variaveis de ambiente
+config.js
+.env
+.env.*
+!.env.example
+
+# Planilhas de origem e arquivos do sistema
+*.xlsx
+*.xls
+Thumbs.db
+.DS_Store
+
