@@ -1752,18 +1752,16 @@
       state.client.from("team_members").select("*").order("name", { ascending: true }),
     ]);
 
-    if (!catalogResult.error && catalogResult.data?.length) {
-      state.catalog = groupCatalog(catalogResult.data);
+    if (catalogResult.error || keyMapResult.error || teamResult.error) {
+      const referenceError = catalogResult.error || keyMapResult.error || teamResult.error;
+      state.error = referenceError.message;
+      return;
     }
 
-    if (!keyMapResult.error && keyMapResult.data?.length) {
-      state.keyLocations = keyMapResult.data;
-      state.keyMap = groupKeyLocations(keyMapResult.data);
-    }
-
-    if (!teamResult.error && teamResult.data?.length) {
-      state.teamMembers = teamResult.data;
-    }
+    state.catalog = groupCatalog(catalogResult.data || []);
+    state.keyLocations = keyMapResult.data || [];
+    state.keyMap = groupKeyLocations(state.keyLocations);
+    state.teamMembers = teamResult.data || [];
   }
 
   function groupCatalog(records) {
